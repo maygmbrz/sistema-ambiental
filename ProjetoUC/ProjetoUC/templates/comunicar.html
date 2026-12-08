@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Nova Comunicação</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Nova Comunicação</h1>
+</header>
+
+<main>
+
+<section class="container">
+
+    <h2>Enviar Comunicação para as Autoridades</h2>
+    <p>Sua mensagem será encaminhada aos gestores da unidade: <strong>{{ unidade.nome_unidade }}</strong></p>
+
+    <form method="POST">
+
+        <div class="form-group">
+
+            <label>Título da Comunicação:</label>
+
+            <input
+                type="text"
+                name="titulo"
+                required
+                placeholder="Ex: Denúncia de focos de incêndio, Sugestão de melhoria...">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Seu E-mail:</label>
+
+            <input
+                type="email"
+                name="email"
+                required
+                placeholder="nome@provedor.com">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Descrição:</label>
+
+            <textarea
+                name="descricao"
+                rows="5"
+                required
+                placeholder="Descreva com detalhes o ocorrido"></textarea>
+
+        </div>
+
+        <button type="submit"
+                class="btn">
+            Protocolar Comunicação
+        </button>
+
+        <button class="btn-secondary" onclick="window.history.back()">
+             Cancelar
+        </button>
+
+    </form>
+
+</section>
+
+</main>
+
+</body>
+</html>

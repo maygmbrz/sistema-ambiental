@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal das Unidades de Conservação</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Portal das Unidades de Conservação</h1>
+    <p>Acesso Público e Comunicação Cidadã</p>
+</header>
+
+<main>
+
+    <section class="container">
+
+        <h2>Unidades de Conservação Cadastradas</h2>
+
+        <p>
+            Selecione uma unidade para visualizar mais informações.
+        </p>
+
+        <div class="grid-unidades">
+
+            {% for unidade in unidades %}
+
+            <div class="card">
+
+                <img src="{{ url_for('static', filename=unidade.imagem) }}"
+                     alt="{{ unidade.nome_unidade }}">
+
+                <div class="card-content">
+
+                    <div>
+
+                        <h3>{{ unidade.nome_unidade }}</h3>
+
+                        <p>
+                            {{ unidade.descricao[:200] }}...
+                        </p>
+
+                    </div>
+
+                    <a href="/unidade/{{ unidade.id_unidade }}"
+                        class="btn">
+                         Ver Detalhes | Comunicar
+                     </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

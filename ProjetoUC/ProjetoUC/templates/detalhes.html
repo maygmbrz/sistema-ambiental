@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>{{ unidade.nome_unidade }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Portal das Unidades de Conservação</h1>
+        <p>Acesso Público e Comunicação Cidadã</p>
+    </header>
+
+    <main>
+
+        <section class="container">
+            <p><a href="/" class="btn-secondary">
+                    ← Voltar para Listagem
+                </a></p>
+
+            <img src="{{ url_for('static', filename=unidade.imagem) }}" alt="{{ unidade.nome_unidade }}"
+                style="max-width:400px;">
+
+            <h2>{{ unidade.nome_unidade }}</h2>
+
+            <p>
+                <strong>Instituição Responsável:</strong>
+                {{ unidade.nome_inst }}
+            </p>
+
+            <p>
+                <strong>Data de criação:</strong>
+                {{ unidade.data_criacao.strftime('%d/%m/%Y')}}
+            </p>
+
+            <p>
+                {{ unidade.descricao }}
+            </p>
+
+            <p>
+                <strong>Municípios Abrangidos:</strong>
+            </p>
+
+            <ul>
+
+                {% for municipio in municipios %}
+
+                <li>{{ municipio.nome_municipio }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            <p>
+                <strong>Estado:</strong>
+                {{ unidade.estado }}
+            </p>
+
+            <p>
+                <strong>Esfera:</strong>
+                {{ unidade.esfera }}
+            </p>
+
+        </section>
+        <p>
+        <section class="container">
+            <div class="header-container">
+                <h2>Comunicações Enviadas</h2>
+                <a href="/unidade/{{ unidade.id_unidade }}/comunicar" class="btn">
+                    + Enviar Nova Comunicação 
+                </a>
+                
+            </div>
+
+            {% if comunicacoes %}
+
+            {% for comunicacao in comunicacoes %}
+
+            <div class="comunicacao-item">
+
+                <div class="comunicacao-meta">
+
+                    <strong>Por:</strong>
+                    {{ comunicacao.email_comunicante }}
+
+                    <strong>Data:</strong>
+                    {{ comunicacao.data_hora }}
+
+                </div>
+
+                <h4>
+                    {{ comunicacao.titulo }}
+                </h4>
+
+                <p>
+                    {{ comunicacao.descricao }}
+                </p>
+
+                {% if comunicacao.status_msg == 0 %}
+
+                <span class="status-badge">
+                    Em Análise
+                </span>
+
+                {% else %}
+
+                <span class="status-badge status-analisada">
+                    Analisada
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            {% else %}
+
+            <p>Nenhuma comunicação cadastrada.</p>
+
+            {% endif %}
+
+        </section>
+        </p>
+    </main>
+
+</body>
+
+</html>

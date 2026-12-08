@@ -1,0 +1,159 @@
+/* CONFIGURAÇÕES GERAIS */
+body { 
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    text-align: justify;
+    margin: 0; 
+    padding: 0; 
+    background-color: #f4f7f6; 
+    color: #333; 
+}
+
+header { 
+    background-color: #2e7d32; 
+    color: white; 
+    padding: 20px; 
+    text-align: center; 
+}
+
+main { 
+    max-width: 1000px; 
+    margin: 20px auto; 
+    padding: 20px; 
+}
+
+.container { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+}
+
+h2 { 
+    color: #2e7d32; 
+    border-bottom: 2px solid #2e7d32; 
+    padding-bottom: 10px;
+    font-size: 18px;
+}
+
+/* CARDS DA TELA 1 (LISTAGEM) */
+.grid-unidades {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card { 
+    background: #fff; 
+    border: 1px solid #ddd; 
+    border-radius: 8px; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column;
+    box-shadow: 5px 5px 5px 5px rgba(0, 0, 0, 0.3); 
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+
+.card-content { 
+    padding: 15px; 
+    flex-grow: 1; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+}
+
+/* BOTÕES */
+.btn { 
+    background-color: #2e7d32; 
+    color: white; 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    text-align: center; 
+    text-decoration: none; 
+    font-weight: bold; 
+}
+
+.btn:hover { 
+    background-color: #1b5e20; 
+}
+
+.btn-secondary { 
+    background-color: #555; 
+    color: white; 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    text-align: center; 
+    text-decoration: none; 
+    font-weight: bold;  
+}
+
+/* HISTÓRICO DE MENSAGENS (TELA 2) */
+.header-container {
+     margin: 30px 0; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+}
+
+
+.comunicacao-item { 
+    background: #f9f9f9; 
+    border-left: 5px solid #2e7d32; 
+    padding: 15px; 
+    margin-bottom: 15px; 
+    border-radius: 4px; 
+}
+
+.comunicacao-meta { 
+    font-size: 0.85em; 
+    color: #666; 
+    margin-bottom: 5px; 
+}
+
+.status-badge { 
+    background: #ffe0b2; 
+    color: #e65100; 
+    padding: 2px 8px; 
+    border-radius: 12px; 
+    font-size: 0.8em; 
+    font-weight: bold; 
+}
+
+.status-analisada {
+    background: #c8e6c9; 
+    color: #256029;
+}
+
+/* FORMULÁRIO (TELA 3) */
+.form-group { 
+    margin-bottom: 15px; 
+    display: flex; 
+    flex-direction: column; 
+}
+
+.form-group label { 
+    font-weight: bold; 
+    margin-bottom: 5px; 
+}
+
+.form-group input, .form-group textarea { 
+    padding: 10px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    font-family: inherit; 
+}
+
+/* CONTROLE DE NAVEGAÇÃO DO PROTÓTIPO */
+.hidden { 
+    display: none; 
+}
